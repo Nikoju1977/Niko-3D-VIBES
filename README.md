@@ -1,3 +1,7 @@
+# V7.6 — Human Digital Twin bridge (candidate)
+
+Import local Earth Street RGB-D JSON (48 Mio maximum, sujet isolé <=2,5 m) dans l'atelier Avatar. Géométrie, UV et PNG conservés ; la couverture est déclarée par la source et non certifiée. Export GLB local (16 Mio) avec clips existants ; un personnage skinné et les clips Idle/Walk sont nécessaires pour le jeu. Un scan statique n'est pas auto-riggé. Consentement explicite et aucun transfert automatique. Les contrôles unitaires portent sur la validation, non sur la fidélité physique.
+
 # Correctif export vidéo V7.5.1
 
 Le fichier est finalisé en mémoire locale avant téléchargement volontaire ; la vidéo peut être téléchargée de nouveau ou effacée. Le test exige la disponibilité du fichier puis son décodage réel. L'échec intermittent de téléchargement de la V7.5 (workflow 46079322638) reste à revalider avec cette correction.
