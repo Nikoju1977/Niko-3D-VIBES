@@ -1,6 +1,6 @@
 # V7.6 — Human Digital Twin bridge (candidate)
 
-Import local Earth Street RGB-D JSON (48 Mio maximum, sujet isolé <=2,5 m) dans l'atelier Avatar. Géométrie, UV et PNG conservés ; la couverture est déclarée par la source et non certifiée. Export GLB local (16 Mio) avec clips existants ; un personnage skinné et les clips Idle/Walk sont nécessaires pour le jeu. Un scan statique n'est pas auto-riggé. Consentement explicite et aucun transfert automatique. Les contrôles unitaires portent sur la validation, non sur la fidélité physique.
+Import local Earth Street RGB-D JSON (48 Mio maximum, sujet isolé <=2,5 m) dans l'atelier Avatar. Géométrie, UV et PNG conservés ; la couverture est déclarée par la source et non certifiée. Export GLB local (16 Mio) avec clips existants ; un personnage skinné et les clips Idle/Walk sont nécessaires pour le jeu. V7.6.1 ajoute une calibration expérimentale de 15 articulations sur un scan complet, sujet isolé debout et orienté +Z. Repères éditables, aperçu, confirmation obligatoire, poids de peau calculés par proximité des segments et clips procéduraux Idle/Walk/Run. Le rig est une approximation et ne reproduit pas le mouvement réel du sujet. Vérification anatomique et sur téléphone non établie. Consentement explicite et aucun transfert automatique. Les contrôles unitaires portent sur la validation, non sur la fidélité physique.
 
 # Correctif export vidéo V7.5.1
 
