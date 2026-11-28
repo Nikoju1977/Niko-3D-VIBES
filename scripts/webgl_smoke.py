@@ -76,6 +76,35 @@ try:
         expect(page.locator('#assetPlay')).to_be_enabled()
         page.locator('#realAvatarClear').click()
         expect(page.locator('#assetPlay')).to_be_disabled()
+        # RGB-D human twin: actual local PNG, measured-size geometry, calibrated skin, animated GLB round trip.
+        twin=page.evaluate("""()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');g.fillStyle='#b78461';g.fillRect(0,0,64,64);g.fillStyle='#234d80';g.fillRect(0,32,64,32);return {schema:'niko-rgbd-bundle-v1',unit:'m',mesh:{vertices:[[-.65,0,-.2],[.65,0,-.2],[.65,1.8,-.2],[-.65,1.8,-.2],[-.65,0,.2],[.65,0,.2],[.65,1.8,.2],[-.65,1.8,.2]],faces:[[0,1,2],[0,2,3],[4,6,5],[4,7,6]]},texture:{names:['camera-1.png'],png:[c.toDataURL('image/png')],uv:[[0,0],[1,0],[1,1],[0,1],[0,0],[1,0],[1,1],[0,1]],faceMaterial:[0,0,0,0]},quality:{coverage:1,complete:true}}}""")
+        page.locator('#twinConsent').check()
+        page.locator('#twinScanFile').set_input_files({'name':'test-human.json','mimeType':'application/json','buffer':json.dumps(twin).encode()})
+        expect(page.locator('#twinStatus')).to_contain_text('scan statique',timeout=60000)
+        page.get_by_text('Calibration squelettique expérimentale',exact=True).click()
+        page.locator('#twinEstimate').click()
+        assert len(json.loads(page.locator('#twinJoints').input_value()))==15
+        page.locator('#twinPreviewRig').click()
+        expect(page.locator('#twinStatus')).to_contain_text('Squelette estimé visible')
+        page.locator('#twinRigConfirmed').check()
+        page.locator('#twinApplyRig').click()
+        expect(page.locator('#twinStatus')).to_contain_text('Rig expérimental créé')
+        page.locator('#twinExport').click()
+        expect(page.locator('#twinDownload')).to_be_enabled(timeout=60000)
+        with page.expect_download(timeout=30000) as info:
+            page.locator('#twinDownload').click()
+        assert info.value.suggested_filename=='niko-human-twin.glb'
+        human=Path(info.value.path()).read_bytes()
+        n=struct.unpack_from('<I',human,12)[0]
+        doc=json.loads(human[20:20+n])
+        assert len(doc['skins'][0]['joints'])==15
+        assert {a['name'] for a in doc['animations']}=={'Idle','Walk','Run'}
+        assert doc['images'] and all('uri' not in im for im in doc['images'])
+        import base64
+        playback=page.evaluate("""async raw=>{const T=await import('three');const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');const b=Uint8Array.from(atob(raw),c=>c.charCodeAt(0)),m=await new GLTFLoader().parseAsync(b.buffer,'');let skinned=null;m.scene.traverse(n=>{if(n.isSkinnedMesh)skinned=n;});const bone=skinned.skeleton.getBoneByName('leftHip'),before=bone.quaternion.clone(),mixer=new T.AnimationMixer(m.scene);mixer.clipAction(m.animations.find(c=>c.name==='Walk')).play();mixer.update(.25);return {changed:before.angleTo(bone.quaternion)>.05,skin:skinned.geometry.attributes.skinWeight.count,uv:skinned.geometry.attributes.uv.count};}""",base64.b64encode(human).decode())
+        assert playback['changed'] and playback['skin']==playback['uv'],playback
+        page.locator('#realAvatarClear').click()
+        print('Human twin: measured RGB-D texture -> skin -> animated GLB -> actual bone playback OK (synthetic geometry)')
         # Actual glTF morph target import, manual test, and capability detection.
         expressive=page.evaluate("""async()=>{const T=await import('three');const {GLTFExporter}=await import('three/addons/exporters/GLTFExporter.js');const g=new T.BoxGeometry(1,1,1),p=g.attributes.position;const a=new Float32Array(p.array);for(let i=0;i<a.length;i+=3)a[i+1]*=1.2;g.morphAttributes.position=[new T.BufferAttribute(a,3)];const m=new T.Mesh(g,new T.MeshStandardMaterial({color:0x5588dd}));m.morphTargetDictionary={jawOpen:0};m.morphTargetInfluences=[0];return Array.from(new Uint8Array(await new GLTFExporter().parseAsync(m,{binary:true})));}""")
         page.locator('#realAvatarFile').set_input_files({'name':'expression.glb','mimeType':'model/gltf-binary','buffer':bytes(expressive)})
