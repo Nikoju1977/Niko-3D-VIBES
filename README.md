@@ -1,3 +1,16 @@
+# NIKO 3D VIBES — atelier 3D et avatars
+
+**Studio Niko Design** · création visuelle, avatars et mouvement.
+
+- [Sources et historique](https://github.com/Nikoju1977/Niko-3D-VIBES) · [Publication](PUBLISH.md).
+- Démarrage : servir les fichiers depuis un serveur HTTP local, par exemple `python -m http.server 8000`, puis ouvrir `http://localhost:8000/`. Les modes caméra nécessitent un contexte sécurisé et une autorisation explicite.
+- Documentation : [Avatar](AVATAR-ENGINE.md), [mouvement](MOTION-STUDIO.md), [moteur spatial](SPATIAL-ENGINE.md), [qualité et sécurité](MEDICAL-QUALITY-SECURITY.md).
+- Dernière CI principale observée avant cette révision : [Quality Gate réussi](https://github.com/Nikoju1977/Niko-3D-VIBES/actions/runs/46196939493) au commit `ec414cd`. Aucun usage médical ou fidélité anatomique certifiés.
+- Maintenance : [AutoCoder Studio Niko](https://github.com/Nikoju1977/AutoCoder-Studio-Niko). Les contrôles automatisés ne remplacent pas les essais sur appareils physiques.
+- Droits : [LICENSE.md](LICENSE.md), [NOTICE.txt](NOTICE.txt), [RIGHTS.md](RIGHTS.md).
+
+## Historique des versions et limites documentées
+
 # V7.6 — Human Digital Twin bridge (candidate)
 
 Import local Earth Street RGB-D JSON (48 Mio maximum, sujet isolé <=2,5 m) dans l'atelier Avatar. Géométrie, UV et PNG conservés ; la couverture est déclarée par la source et non certifiée. Export GLB local (16 Mio) avec clips existants ; un personnage skinné et les clips Idle/Walk sont nécessaires pour le jeu. V7.6.1 ajoute une calibration expérimentale de 15 articulations sur un scan complet, sujet isolé debout et orienté +Z. Repères éditables, aperçu, confirmation obligatoire, poids de peau calculés par proximité des segments et clips procéduraux Idle/Walk/Run. Le rig est une approximation et ne reproduit pas le mouvement réel du sujet. Vérification anatomique et sur téléphone non établie. Consentement explicite et aucun transfert automatique. Les contrôles unitaires portent sur la validation, non sur la fidélité physique.
