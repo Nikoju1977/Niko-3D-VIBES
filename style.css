@@ -58,5 +58,5 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,.b
 
 /* Studio Niko Cinematic System v2 — native CSS, zero added dependencies */
 :root{--sn-bg:#07131c;--sn-panel:#10232e;--sn-line:#345261;--sn-text:#f2f7f7;--sn-muted:#adbec7;--sn-accent:#80e4d9;--sn-gold:#e9bf7b;--sn-radius:16px}
-:root{--bg:var(--sn-bg);--panel:var(--sn-panel);--line:var(--sn-line);--text:var(--sn-text);--muted:var(--sn-muted);--accent:var(--sn-accent)}.logo{background:linear-gradient(145deg,#24484f,var(--sn-panel));color:var(--sn-gold);border-color:var(--sn-line)}.panel{border-radius:var(--sn-radius)}.panelhead{color:var(--sn-accent)}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--sn-gold);outline-offset:2px}
+:root{--bg:var(--sn-bg);--panel:var(--sn-panel);--line:var(--sn-line);--text:var(--sn-text);--muted:var(--sn-muted);--accent:var(--niko-accent)}.logo{background:linear-gradient(145deg,#24484f,var(--sn-panel));color:var(--sn-gold);border-color:var(--sn-line)}.panel{border-radius:var(--sn-radius)}.panelhead{color:var(--sn-accent)}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--sn-gold);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}button:focus-visible{transition:none}}
