@@ -1,5 +1,19 @@
 # NIKO 3D VIBES — atelier 3D et avatars
 
+<p align="center"><img src="studio-niko-project-cover.svg" width="1200" alt="NIKO 3D VIBES — illustration de l'identité graphique Studio Niko" /></p>
+
+**Artistes numériques et performeurs** · Atelier de création 3D, avatars, capture et traitement expérimental du mouvement.
+
+[Avatar](AVATAR-ENGINE.md) · [Motion](MOTION-STUDIO.md) · [Publication](PUBLISH.md) · [Contrôles GitHub](https://github.com/Nikoju1977/Niko-3D-VIBES/actions)
+
+| Repères | État |
+| --- | --- |
+| Preuves | [Contrôle antérieur vérifié](https://github.com/Nikoju1977/Niko-3D-VIBES/actions/runs/46796524593) — consulter la révision associée. |
+| Limites | La fidélité anatomique, les mesures humaines et les appareils physiques ne sont pas certifiés. |
+
+*La bannière est une illustration graphique, non une capture de l'application. Les droits et attributions restent ceux du dépôt.*
+
+
 **Studio Niko Design** · création visuelle, avatars et mouvement.
 
 - [Sources et historique](https://github.com/Nikoju1977/Niko-3D-VIBES) · [Publication](PUBLISH.md).
