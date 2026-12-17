@@ -1,0 +1,9 @@
+{
+  "appId": "com.studioniko.vibes",
+  "appName": "NIKO 3D VIBES",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https",
+    "hostname": "localhost"
+  }
+}

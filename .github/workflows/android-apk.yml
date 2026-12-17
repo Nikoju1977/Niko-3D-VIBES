@@ -1,0 +1,54 @@
+name: Android APK candidate
+on:
+  push:
+    branches: [android/installable-apk]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  assemble:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Validate existing web application
+        run: |
+          npm test
+          npm run check
+          npm run build
+          npm run integrity:verify
+      - name: Generate Android wrapper
+        run: bash scripts/android-candidate.sh
+      - name: Compile signed test APK
+        working-directory: .android-build/android
+        run: bash gradlew --no-daemon :app:assembleDebug
+      - name: Verify APK signature, package and minimum SDK
+        run: |
+          set -euo pipefail
+          mkdir -p apk-output
+          cp .android-build/android/app/build/outputs/apk/debug/app-debug.apk apk-output/NIKO-3D-VIBES-candidate.apk
+          SDK="${ANDROID_HOME:?Android SDK missing}"
+          TOOLS="$SDK/build-tools/35.0.0"
+          APK=apk-output/NIKO-3D-VIBES-candidate.apk
+          "$TOOLS/apksigner" verify --verbose --print-certs "$APK" | tee apk-output/signature.txt
+          "$TOOLS/aapt" dump badging "$APK" | tee apk-output/badging.txt
+          grep -F "package: name='com.studioniko.vibes'" apk-output/badging.txt
+          grep -F "sdkVersion:'23'" apk-output/badging.txt
+          unzip -t "$APK"
+          python3 -c 'import zipfile; z=zipfile.ZipFile("apk-output/NIKO-3D-VIBES-candidate.apk"); assert all("assets/public/"+p in z.namelist() for p in ["index.html","app.js","vision-models.js","INTEGRITY.json","LICENSE.md","NOTICE.txt"])'
+          (cd apk-output && sha256sum NIKO-3D-VIBES-candidate.apk > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NIKO-3D-VIBES-android-candidate
+          path: apk-output/
+          if-no-files-found: error
+          retention-days: 7
